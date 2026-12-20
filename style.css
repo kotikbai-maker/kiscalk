@@ -1,0 +1,92 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #9b5cff;
+  --bg: #100d19;
+  --panel: #1b1628;
+  --button: #241d33;
+  --text: #fff;
+  --muted: #9187a5;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #211632 0%, var(--bg) 62%);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  user-select: none;
+}
+
+.app { max-width: 500px; margin: auto; padding: 25px; }
+header, .brand { display: flex; align-items: center; }
+header { justify-content: space-between; margin-bottom: 35px; }
+.brand { gap: 12px; }
+.logo {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 15px; font-size: 26px; font-weight: 800;
+  background: linear-gradient(135deg, #bd83ff, #702aff);
+  box-shadow: 0 0 25px #9b5cff55;
+}
+h1 { font-size: 23px; letter-spacing: -.5px; }
+.brand span { color: var(--muted); font-size: 12px; }
+button { border: 0; color: var(--text); cursor: pointer; font: inherit; transition: transform .16s, filter .16s, background .2s; }
+button:hover { filter: brightness(1.2); transform: translateY(-2px); }
+button:active { transform: scale(.95); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.icon-btn, .small-close { background: var(--panel); border-radius: 13px; width: 45px; height: 45px; font-size: 21px; }
+.display {
+  background: linear-gradient(145deg, #211831, #171222);
+  border: 1px solid #ffffff0d; border-radius: 24px; padding: 25px;
+  min-height: 145px; display: flex; flex-direction: column;
+  justify-content: flex-end; text-align: right; margin-bottom: 22px; overflow: hidden;
+  box-shadow: inset 0 1px #ffffff08, 0 12px 35px #0002;
+}
+.expression { color: var(--muted); font-size: 18px; min-height: 28px; overflow-wrap: anywhere; }
+.result { font-size: 43px; font-weight: 650; overflow-wrap: anywhere; }
+.calculator { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.calculator button {
+  height: 66px; border-radius: 19px; background: var(--button);
+  font-size: 20px; font-weight: 650; box-shadow: inset 0 1px #ffffff0a, 0 5px 12px #0002;
+}
+.calculator .special { color: #d3b5ff; }
+.calculator .operator { background: color-mix(in srgb, var(--accent) 23%, var(--button)); color: #d7baff; }
+.calculator .equal {
+  background: linear-gradient(135deg, var(--accent), #7736e9);
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.panel {
+  background: var(--panel); border: 1px solid #ffffff15; padding: 20px;
+  border-radius: 20px; margin-top: 20px; box-shadow: 0 12px 35px #0003;
+}
+.panel h2 { font-size: 19px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.small-close { width: 32px; height: 32px; font-size: 15px; }
+.panel label { display: block; margin: 15px 0 8px; color: var(--muted); font-size: 14px; }
+.panel select {
+  width: 100%; padding: 12px; background: var(--button); color: var(--text);
+  border: 1px solid #ffffff20; border-radius: 10px;
+}
+.panel input[type="color"] { width: 100%; height: 40px; background: var(--button); border: 0; cursor: pointer; }
+.panel .sound-label { display: flex; align-items: center; gap: 10px; }
+.sound-label input { accent-color: var(--accent); }
+.wide-btn { background: var(--accent); color: white; width: 100%; padding: 13px; border-radius: 12px; margin-top: 15px; }
+.secondary-btn { background: var(--button); color: var(--muted); }
+.history-item { padding: 12px 2px; border-bottom: 1px solid #ffffff12; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.hidden { display: none; }
+footer { color: var(--muted); text-align: center; font-size: 12px; margin-top: 30px; }
+
+body[data-theme="light"] {
+  --bg: #f0edf5; --panel: #fff; --button: #e9e3f2; --text: #292033; --muted: #83788e;
+}
+body[data-theme="light"] .display { background: linear-gradient(145deg, #fff, #f4effb); border-color: #0000000c; }
+body[data-theme="midnight"] {
+  --bg: #080f20; --panel: #111d35; --button: #192947; --text: #fff; --muted: #9aaac7;
+}
+body[data-theme="midnight"] .display { background: linear-gradient(145deg, #142442, #0d172b); }
+
+@media (max-width: 390px) {
+  .app { padding: 18px; }
+  .calculator { gap: 9px; }
+  .calculator button { height: 60px; }
+  .result { font-size: 36px; }
+}

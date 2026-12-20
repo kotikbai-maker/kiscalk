@@ -1,0 +1,33 @@
+{
+  "name": "kiscalc",
+  "version": "1.0.0",
+  "description": "A customizable desktop calculator",
+  "main": "main.js",
+  "author": "KisCalc Team",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.kiscalc.desktop",
+    "productName": "KisCalc",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  }
+}

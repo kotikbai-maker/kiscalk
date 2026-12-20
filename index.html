@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' blob:;">
+  <title>KisCalc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">K</div>
+        <div><h1>KisCalc</h1><span>Calculator v1.0.0</span></div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" aria-label="Настройки">⚙</button>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </section>
+
+    <section class="calculator">
+      <button class="special" data-action="clear">AC</button>
+      <button class="special" data-action="delete">⌫</button>
+      <button class="special" data-value="%">%</button>
+      <button class="operator" data-value="/">÷</button>
+      <button data-value="7">7</button><button data-value="8">8</button>
+      <button data-value="9">9</button><button class="operator" data-value="*">×</button>
+      <button data-value="4">4</button><button data-value="5">5</button>
+      <button data-value="6">6</button><button class="operator" data-value="-">−</button>
+      <button data-value="1">1</button><button data-value="2">2</button>
+      <button data-value="3">3</button><button class="operator" data-value="+">+</button>
+      <button data-action="history">◷</button><button data-value="0">0</button>
+      <button data-value=".">.</button><button class="equal" data-action="calculate">=</button>
+    </section>
+
+    <section id="historyPanel" class="panel hidden">
+      <div class="panel-heading"><h2>История</h2><button class="small-close" data-close="historyPanel">✕</button></div>
+      <div id="historyList"></div>
+      <button id="clearHistory" class="wide-btn secondary-btn">Очистить историю</button>
+    </section>
+
+    <section id="settingsPanel" class="panel hidden">
+      <div class="panel-heading"><h2>Настройки</h2><button class="small-close" data-close="settingsPanel">✕</button></div>
+      <label for="themeSelect">Тема</label>
+      <select id="themeSelect">
+        <option value="dark">Dark Purple</option>
+        <option value="midnight">Midnight Blue</option>
+        <option value="light">Clean Light</option>
+      </select>
+      <label for="accentColor">Акцентный цвет</label>
+      <input id="accentColor" type="color" value="#9b5cff">
+      <label class="sound-label"><input type="checkbox" id="soundToggle" checked> Звуки нажатий</label>
+      <button id="closeSettings" class="wide-btn">Готово</button>
+    </section>
+
+    <footer>KisCalc · Made with creativity</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
