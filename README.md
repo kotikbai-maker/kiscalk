@@ -1,41 +1,49 @@
-# KisCalc
+English
+💜 KisCalc
+KisCalc is a modern, customizable desktop calculator built with Electron, HTML, CSS and JavaScript.
 
-Customizable desktop calculator built with Electron, HTML, CSS and JavaScript.
+✨ Features:
+- 🧮 Basic mathematical calculations
+- 🕘 Calculation history
+- 🎨 Customizable accent colors
+- 🌙 Multiple themes
+- 🔊 Button sound effects
+- ⌨️ Keyboard support
+- 💻 Windows desktop application
+🚀 Our goal: Create a beautiful calculator that everyone can customize to their own taste.
 
-## Requirements
+Version: 1.0.0
+Platform: Windows 10/11
+Developer: @kismur4ik
 
-- Windows 10/11
-- Node.js (LTS recommended)
-- npm
+💜 Made with creativity.
+Русский
+💜 KisCalc
 
-## Run in development
+KisCalc — современный настраиваемый калькулятор для Windows, созданный с помощью Electron, HTML, CSS и JavaScript.
 
-Open CMD or PowerShell in this folder:
+✨ Возможности
 
-```bash
-npm install
-npm start
-```
+🧮 Основные математические вычисления.
 
-## Build Windows installers
+🕘 История вычислений.
 
-```bash
-npm run build
-```
+🎨 Настройка акцентных цветов.
 
-Build output will be created in `release/`:
-- NSIS installer (`.exe`)
-- Portable executable (`.exe`)
+🌙 Несколько цветовых тем.
 
-## Features in this starter version
+🔊 Звуковые эффекты нажатий.
 
-- Basic arithmetic, percentages and keyboard input
-- Calculation history saved locally
-- Dark Purple, Midnight Blue and Clean Light themes
-- Accent color picker
-- Click sounds toggle
-- Electron window with context isolation and sandbox enabled
+⌨️ Поддержка клавиатуры.
 
-## Notes
+💻 Отдельное приложение для Windows.
 
-This is the initial source-code package. The visual editor for button sizes, fonts and custom backgrounds is planned for a later version.
+🚀 Наша цель
+
+Создать красивый и удобный калькулятор, внешний вид которого каждый сможет настроить под себя.
+
+Версия: 1.0.0
+Платформа: Windows 10/11
+Разработчик: @kismur4ik
+
+💜 Создано с творчеством.
