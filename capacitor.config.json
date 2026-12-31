@@ -1,0 +1,11 @@
+{
+  "appId": "com.kismur4ik.kiscalc",
+  "appName": "KisCalc",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
