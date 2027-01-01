@@ -1,6 +1,6 @@
 {
   "name": "kiscalc",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "KisCalc desktop calculator with snow and click FX",
   "main": "main.js",
   "author": "KisCalc",

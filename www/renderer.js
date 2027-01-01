@@ -35,7 +35,7 @@ const pcUpdater = typeof window.kisUpdater === "object" && window.kisUpdater ? w
 const apkBridge = window.KisAndroidUpdater || null;
 const swagThemeGroup = document.getElementById("swagThemeGroup");
 
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.0.1";
 const DEFAULT_UPDATE_REPO = "kotikbai-maker/kiscalk";
 
 const MAX_LEN = 100;
@@ -2257,98 +2257,6 @@ function initUpdates() {
   setTimeout(() => checkForUpdates(false), 1800);
 }
 
-/* ---------- new year countdown (local midnight, timezone auto) ---------- */
-
-const NY_TARGET = new Date(2027, 0, 1, 0, 0, 0, 0);
-const NY_YEAR_START = new Date(2026, 0, 1, 0, 0, 0, 0);
-
-const nyxEl = document.getElementById("nyx");
-const nyxTitleText = document.getElementById("nyxTitleText");
-const nyxTz = document.getElementById("nyxTz");
-const nyxDays = document.getElementById("nyxDays");
-const nyxHours = document.getElementById("nyxHours");
-const nyxMins = document.getElementById("nyxMins");
-const nyxSecs = document.getElementById("nyxSecs");
-const nyxDaysU = document.getElementById("nyxDaysU");
-const nyxHoursU = document.getElementById("nyxHoursU");
-const nyxMinsU = document.getElementById("nyxMinsU");
-const nyxSecsU = document.getElementById("nyxSecsU");
-const nyxFill = document.getElementById("nyxFill");
-const nyxNote = document.getElementById("nyxNote");
-const nyxPct = document.getElementById("nyxPct");
-let nyxTimer = 0;
-
-function nyxPad(n) {
-  return String(n).padStart(2, "0");
-}
-
-function nyxPlural(n, forms) {
-  const rest = Math.abs(n) % 100;
-  const last = rest % 10;
-  if (rest > 10 && rest < 20) return forms[2];
-  if (last > 1 && last < 5) return forms[1];
-  if (last === 1) return forms[0];
-  return forms[2];
-}
-
-function nyxZoneLabel() {
-  try {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const offset = -NY_TARGET.getTimezoneOffset();
-    const sign = offset >= 0 ? "+" : "−";
-    const abs = Math.abs(offset);
-    const clock = `UTC${sign}${nyxPad(Math.floor(abs / 60))}:${nyxPad(abs % 60)}`;
-    if (!zone) return clock;
-    return `${clock} · ${zone.replace(/_/g, " ")}`;
-  } catch {
-    return "местное время";
-  }
-}
-
-function tickNyx() {
-  if (!nyxEl) return;
-  clearTimeout(nyxTimer);
-
-  const now = Date.now();
-  const left = NY_TARGET.getTime() - now;
-  const done = left <= 0;
-  const totalSec = done ? 0 : Math.floor(left / 1000);
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const mins = Math.floor((totalSec % 3600) / 60);
-  const secs = totalSec % 60;
-
-  nyxDays.textContent = nyxPad(days);
-  nyxHours.textContent = nyxPad(hours);
-  nyxMins.textContent = nyxPad(mins);
-  nyxSecs.textContent = nyxPad(secs);
-  nyxDaysU.textContent = nyxPlural(days, ["день", "дня", "дней"]);
-  nyxHoursU.textContent = nyxPlural(hours, ["час", "часа", "часов"]);
-  nyxMinsU.textContent = nyxPlural(mins, ["минута", "минуты", "минут"]);
-  nyxSecsU.textContent = nyxPlural(secs, ["секунда", "секунды", "секунд"]);
-
-  const span = NY_TARGET.getTime() - NY_YEAR_START.getTime();
-  const passed = Math.min(1, Math.max(0, (Math.min(now, NY_TARGET.getTime()) - NY_YEAR_START.getTime()) / span));
-  nyxFill.style.width = (passed * 100).toFixed(2) + "%";
-  nyxPct.textContent = done ? "100%" : `${Math.floor(passed * 100)}%`;
-
-  nyxEl.classList.toggle("is-done", done);
-  if (nyxTitleText) nyxTitleText.textContent = done ? "С Новым 2027 годом!" : "До Нового года";
-  if (nyxNote) {
-    nyxNote.textContent = done
-      ? "Праздник наступил — загадывай желание"
-      : "До 1 января 2027, 00:00 по местному времени";
-  }
-
-  if (!done) nyxTimer = setTimeout(tickNyx, 1000 - (Date.now() % 1000) + 25);
-}
-
-function initCountdown() {
-  if (!nyxEl) return;
-  if (nyxTz) nyxTz.textContent = nyxZoneLabel();
-  tickNyx();
-}
-
 /* ---------- init ---------- */
 
 const THEMES = ["dark", "midnight", "light", "ny-garland", "ny-santa", "ny-tree", "swag", "cake"];
@@ -2380,7 +2288,6 @@ updateMemoryIndicator();
 updateSciLabels();
 setMode(savedGet("kisMode") === "sci" ? "sci" : "basic", false);
 initUpdates();
-initCountdown();
 runBoot();
 lastTs = performance.now();
 requestAnimationFrame(frame);
